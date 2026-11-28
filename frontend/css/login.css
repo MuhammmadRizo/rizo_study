@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+  --white: #ffffffe1;
+  --logoBlue: #4f46e5;
+  --textColor: #414651;
+  --poppins: Poppins, sans-serif;
+  --btnColor: #3b81f4;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--white);
+  font-family: var(--poppins);
+}
+
+.logo a {
+  text-decoration: none;
+  color: var(--logoBlue);
+  margin: 32px 0 0 32px;
+  font-weight: 700;
+}
+
+.registration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 100px;
+}
+
+.registration h2 {
+  margin-right: 180px;
+}
+
+#register_form {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  justify-content: start;
+}
+
+#register_form h2 {
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 38px;
+}
+
+#register_form label {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  margin: 20px 0 6px 0;
+  color: var(--textColor);
+}
+
+#register_form input {
+  width: 360px;
+  height: 20px;
+  opacity: 1;
+  border-radius: 8px;
+  border: 1px solid #f5f5f5;
+  padding: 10px 14px;
+  gap: 8;
+  box-shadow: 0px 1px 2px 0px #0a0d120d;
+}
+
+.password_input {
+  position: relative;
+}
+
+.eye_seePassword {
+  position: absolute;
+  right: 10px;
+  top: -7px;
+  cursor: pointer;
+}
+
+.forgot_pass {
+  text-align: right;
+  margin: 24px 0;
+}
+
+.forgot_pass a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0%;
+}
+
+.sign_btn {
+  width: 390px;
+  height: 44px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  color: #ffffff;
+  border-radius: 1000px;
+  background: var(--btnColor);
+  border: none;
+  border: 2px solid inset linear-gradient(180deg, #ffffff 12%, #ffffff 0%);
+  box-shadow: 0px 1px 2px 0px #0a0d120d;
+  box-shadow: 0px -2px 0px 0px #0a0d120d inset;
+  box-shadow: 0px 0px 0px 1px #0a0d122e inset;
+  opacity: 1;
+  gap: 6px;
+  padding: 10px 16px;
+}
+
+.click_login {
+  text-align: center;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  color: #535862;
+}
+
+.click_login span {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  color: #3b81f4;
+}
+
+.click_login span a {
+  text-decoration: none;
+  color: #3b81f4;
+}
+
+.footer_copyright {
+  position: absolute;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  bottom: 32px;
+  left: 32px;
+}
