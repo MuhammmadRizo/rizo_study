@@ -6,16 +6,16 @@ const router = express.Router();
 
 router
   .post(
-    "/api/v1/admins",
+    "/admins",
     adminsMiddleware.addAdminMiddle,
     adminController.addNewAdmin,
   )
-  .get("/api/v1/admins/all", adminController.getAllAdmins)
+  .get("/admins/all", adminController.getAllAdmins)
   .put(
-    "/api/v1/admins/:adminId",
+    "/admins/:adminId",
     adminsMiddleware.updateAdminMiddle,
     adminController.updateAdmin,
   )
-  .delete("/api/v1/admins/:adminId", adminController.deleteAdmin);
+  .delete("/admins/:adminId", adminController.deleteAdmin);
 
 export default router;

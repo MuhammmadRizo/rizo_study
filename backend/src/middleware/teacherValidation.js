@@ -1,7 +1,4 @@
-import {
-  teacherAddSchema,
-  updateTeacherSchema,
-} from "../utils/teacherValidation.js";
+import { teacherAddSchema, updateTeacherSchema } from "../utils/validation.js";
 
 export default {
   teacherAddSchema: (req, res, next) => {

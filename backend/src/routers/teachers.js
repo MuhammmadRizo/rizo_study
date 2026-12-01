@@ -6,16 +6,16 @@ const router = express.Router();
 
 router
   .post(
-    "/api/v1/teachers",
+    "/teachers",
     teacherMiddleware.teacherAddSchema,
     teacherController.addNewTeacher,
   )
-  .get("/api/v1/teachers/all", teacherController.getAllTeachers)
+  .get("/teachers/all", teacherController.getAllTeachers)
   .put(
-    "/api/v1/teachers/:teacherId",
+    "/teachers/:teacherId",
     teacherMiddleware.updateTeacherSchema,
     teacherController.updateTeacher,
   )
-  .delete("/api/v1/teachers/:teacherId", teacherController.deleteTeacher);
+  .delete("/teachers/:teacherId", teacherController.deleteTeacher);
 
 export default router;
