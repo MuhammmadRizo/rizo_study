@@ -1,4 +1,9 @@
 import pool from "../config/db.js";
+import {
+  ConfilictError,
+  InternalServerError,
+  NotFoundError,
+} from "../utils/errors.js";
 
 class CategoryService {
   async getCategories() {
@@ -7,34 +12,71 @@ class CategoryService {
     return { status: 201, data: resData.rows };
   }
 
-  async createCategory(req) {
-    const { category_name } = req.body;
+  async createCategory(req, next) {
+    try {
+      const { category_name } = req.body;
 
-    await pool.query("insert into categories( cat_name ) values ( $1 )", [
-      category_name,
-    ]);
+      const exsisCategory = await pool.query(
+        "select * from categories where cat_name=$1",
+        [category_name],
+      );
 
-    return { status: 201, message: "Category created!" };
+      if (exsisCategory.rowCount) {
+        return next(new ConfilictError(409, "Category already exsist"));
+      }
+
+      await pool.query("insert into categories( cat_name ) values ( $1 )", [
+        category_name,
+      ]);
+
+      return { status: 201, message: "Category created!" };
+    } catch (error) {
+      next(new InternalServerError(500, error));
+    }
   }
 
-  async updadateCategory(req) {
-    const { categoryId } = req.params;
-    const { category_name } = req.body;
+  async updadateCategory(req, next) {
+    try {
+      const { categoryId } = req.params;
+      const { category_name } = req.body;
 
-    await pool.query(
-      `update categories set cat_name='${category_name}' where id=$1`,
-      [categoryId],
-    );
+      let exsisCategory = await pool.query(
+        "select * from categories where id=$1",
+        [categoryId],
+      );
+      if (!exsisCategory.rowCount) {
+        return next(new NotFoundError(404, "Category Not Found"));
+      }
 
-    return { status: 200, message: "Categry Updated" };
+      await pool.query(
+        `update categories set cat_name='${category_name}' where id=$1`,
+        [categoryId],
+      );
+
+      return { status: 200, message: "Categry Updated" };
+    } catch (error) {
+      next(new InternalServerError(500, "Internal Server Error"));
+    }
   }
 
-  async deleteCategory(req) {
-    const { categoryId } = req.params;
+  async deleteCategory(req, next) {
+    try {
+      const { categoryId } = req.params;
 
-    await pool.query("delete from categories where id=$1", [categoryId]);
+      let exsisCategory = await pool.query(
+        "select * from categories where id=$1",
+        [categoryId],
+      );
+      if (!exsisCategory.rowCount) {
+        return next(new NotFoundError(404, "Category Not Found"));
+      }
 
-    return { status: 200, message: "Category delete successful" };
+      await pool.query("delete from categories where id=$1", [categoryId]);
+
+      return { status: 200, message: "Category delete successful" };
+    } catch (error) {
+      next(new InternalServerError(500, "Internal Server Error"));
+    }
   }
 }
 

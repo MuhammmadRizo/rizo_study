@@ -40,3 +40,29 @@ export const createCategorySchema = Joi.object({
 export const updateCategorySchema = Joi.object({
   category_name: Joi.string().trim().required(),
 });
+
+export const createCourseSchema = Joi.object({
+  name: Joi.string().required(),
+  description: Joi.string().required(),
+  level: Joi.string().valid("beginner", "intermediate", "advanced").required(),
+  price: Joi.string().alphanum().required(),
+  category_id: Joi.string().required(),
+});
+
+export const updateCourseSchema = Joi.object({
+  name: Joi.string().required(),
+  description: Joi.string(),
+  level: Joi.string().valid("beginner", "intermediate", "advanced").required(),
+  price: Joi.string().alphanum().required(),
+  category_id: Joi.string().required(),
+});
+
+export const sectionAddSchema = Joi.object({
+  course_id: Joi.number().required(),
+  name: Joi.string().required(),
+});
+
+export const updateSectionSchema = Joi.object({
+  course_id: Joi.number().required(),
+  name: Joi.string().required(),
+});
