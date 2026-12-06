@@ -63,6 +63,16 @@ export const sectionAddSchema = Joi.object({
 });
 
 export const updateSectionSchema = Joi.object({
-  course_id: Joi.number().required(),
   name: Joi.string().required(),
+});
+
+export const lessonAddSchema = Joi.object({
+  section_id: Joi.string().alphanum().required(),
+  name: Joi.string().required(),
+  description: Joi.string().alphanum(),
+});
+
+export const updateLessonSchema = Joi.object({
+  name: Joi.string().required(),
+  description: Joi.string().alphanum(),
 });

@@ -40,6 +40,16 @@ class SectionService {
     }
   }
 
+  async getAllSections(next) {
+    try {
+      let resData = await pool.query("select * from sections");
+
+      return { status: 200, data: resData.rows };
+    } catch (error) {
+      next(new InternalServerError(500, error));
+    }
+  }
+
   async addSection(req, next) {
     try {
       const { course_id, name } = req.body;
@@ -81,6 +91,69 @@ class SectionService {
       };
     } catch (error) {
       next(new InternalServerError(500, error));
+    }
+  }
+
+  async updateSection(req, next) {
+    try {
+      const { sectionId } = req.params;
+      const { name } = req.body;
+
+      let exsistSection = await pool.query(
+        "select * from sections where id=$1",
+        [sectionId],
+      );
+
+      if (!exsistSection.rowCount) {
+        return next(new NotFoundError(404, "Section Not Found"));
+      }
+
+      if (exsistSection.rows[0].id != sectionId) {
+        return next(new NotFoundError(404, "Section Not Found"));
+      }
+
+      let exsistSectionName = await pool.query(
+        "select * from sections where name=$1",
+        [name],
+      );
+
+      if (exsistSectionName.rows[0].name == name) {
+        return next(
+          new NotFoundError(404, "Section Already Have With This Name"),
+        );
+      }
+
+      let resData = await pool.query(
+        `update sections set name=$1 where id=$2`,
+        [name, sectionId],
+      );
+
+      console.log(resData.rows);
+    } catch (error) {
+      next(new InternalServerError(500, error));
+      console.log(error);
+    }
+  }
+
+  async deleteSection(req, next) {
+    try {
+      const { sectionId } = req.params;
+
+      let exsistSection = await pool.query(
+        "select * from sections where id=$1",
+        [sectionId],
+      );
+
+      if (!exsistSection.rowCount) {
+        return next(new NotFoundError(404, "Section Not Found"));
+      }
+
+      await pool.query("delete from sections where id=$1", [sectionId]);
+
+      return { status: 200, message: "Section deleted" };
+    } catch (error) {
+      next(new InternalServerError(500, error));
+      console.log(error);
     }
   }
 }
