@@ -46,3 +46,12 @@ export class UnsupportedMediaTypeError extends Error {
     this.message = message;
   }
 }
+
+export class TokenExpiredError extends Error {
+  constructor(status, message) {
+    (super(), (this.status = status));
+    this.message = message;
+  }
+}
+
+

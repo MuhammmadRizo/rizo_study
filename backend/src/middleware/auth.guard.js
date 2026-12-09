@@ -21,6 +21,11 @@ export default (req, res, next) => {
     if (error.name == "JsonWebTokenError") {
       next(new BadRequestError(400, error));
     }
+
+    if (error.name == "TokenExpiredError") {
+      next(new BadRequestError(400, error));
+    }
+
     next(new InternalServerError(500, error));
   }
 };

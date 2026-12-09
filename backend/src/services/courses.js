@@ -3,6 +3,7 @@ import { extname, join } from "path";
 import fs from "fs";
 import {
   BadRequestError,
+  ConfilictError,
   ForbiddenError,
   InternalServerError,
   NotFoundError,
@@ -26,6 +27,12 @@ class CourseService {
       const { name, description, level, price, category_id } = req.body;
       let teacherId = req.user.id;
 
+      let exsistCourse = await pool.query("select * from courses where name=$1", [name])
+
+      if(exsistCourse.rowCount){
+        return next(new ConfilictError(409, "Course already added"))
+      }
+  
       if (
         level != "beginner" &&
         level != "elementry" &&
