@@ -11,6 +11,11 @@ const app = express();
 app.use(express.json());
 app.use(fileUpload());
 app.use(appRouter);
+app.use(express.static("/uploads"));
+app.use(express.static("/images"));
+app.use(express.static("/materials"));
+app.use(express.static("/tasks"));
+app.use(express.static("/videos"));
 
 app.use((error, req, res, next) => {
   if (error.status < 500) {

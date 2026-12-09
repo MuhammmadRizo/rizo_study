@@ -1,6 +1,10 @@
 import pool from "../config/db.js";
 import argon from "argon2";
-import { InternalServerError, NotFoundError } from "../utils/errors.js";
+import {
+  ConfilictError,
+  InternalServerError,
+  NotFoundError,
+} from "../utils/errors.js";
 
 class TeacherService {
   async addNewTeacher(req, next) {
@@ -9,6 +13,15 @@ class TeacherService {
 
       let hashPass = await argon.hash(password);
 
+      let exsistTeacher = await pool.query(
+        "select * from teachers where phone=$1",
+        [phone],
+      );
+
+      if (exsistTeacher.rowCount) {
+        return next(new ConfilictError(409, "User already exsist"));
+      }
+
       await pool.query(
         "insert into teachers(fullname, phone, password, experience, job, site) values($1, $2, $3, $4, $5, $6)",
         [fullname, phone, hashPass, experience, job, site],
@@ -16,7 +29,7 @@ class TeacherService {
 
       return { status: 201, message: "Teacher added" };
     } catch (error) {
-      next(new InternalServerError(500, "Internal Server Error"));
+      next(new InternalServerError(500, error));
     }
   }
 

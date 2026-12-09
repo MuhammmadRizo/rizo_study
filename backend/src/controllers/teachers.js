@@ -1,8 +1,8 @@
 import teacherService from "../services/teachers.js";
 
 class TeacherController {
-  async addNewTeacher(req, res) {
-    let resData = await teacherService.addNewTeacher(req);
+  async addNewTeacher(req, res, next) {
+    let resData = await teacherService.addNewTeacher(req, next);
 
     return res.status(resData.status).json(resData);
   }

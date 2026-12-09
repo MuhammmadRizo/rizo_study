@@ -18,9 +18,9 @@ export default (req, res, next) => {
     req.user = user;
     return next();
   } catch (error) {
-    next(new InternalServerError(500, error));
     if (error.name == "JsonWebTokenError") {
       next(new BadRequestError(400, error));
     }
+    next(new InternalServerError(500, error));
   }
 };
