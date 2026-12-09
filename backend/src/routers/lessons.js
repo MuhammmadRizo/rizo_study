@@ -23,14 +23,15 @@ router
   .put(
     "/lessons/:lessonId",
     authGuard,
-    roleGuard("teahcer"),
+    roleGuard("teacher", "adminstrator"),
     lessonsMiddleware.updateLessonSchema,
     lessonsController.updateLesson,
   )
   .delete(
     "/lessons/:lessonId",
     authGuard,
-    roleGuard("teacher", lessonsController.deleteLesson),
+    roleGuard("teacher", "adminstrator"),
+    lessonsController.deleteLesson,
   );
 
 export default router;

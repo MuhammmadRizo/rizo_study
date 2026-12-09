@@ -10,7 +10,6 @@ lardan tashqari
 
 
 
-
 # FrontEnd uchun
 
 1. Logo => "Rizzi"
@@ -21,3 +20,6 @@ lardan tashqari
 
 1. Fontlar
    1. Poppins
+   2. 
+
+lessons ham tamom

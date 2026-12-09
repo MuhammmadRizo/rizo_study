@@ -10,7 +10,7 @@ class SectionService {
   async getSectionsById(req, next) {
     try {
       const { courseId } = req.params;
-      const teacherId = req.user.id;
+      const { id: userId, role } = req.user.id;
 
       const exsistCourse = await pool.query(
         "select * from courses where id=$1",
@@ -18,10 +18,13 @@ class SectionService {
       );
 
       if (!exsistCourse.rowCount) {
-        return next(new NotFoundError(404, "Course Not Found"));
+        return next(new NotFoundError(404, "Course Not Found with this ID"));
       }
 
-      if (exsistCourse.rows[0].teacher_id != teacherId) {
+      const courseOwner = exsistCourse.rows[0].teacherId === userId;
+      const cAdmin = role === "adminstrator";
+
+      if (!cAdmin && !courseOwner) {
         return next(new ForbiddenError(403, "You can't do any exercises"));
       }
 

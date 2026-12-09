@@ -10,7 +10,7 @@ router
   .post(
     "/categories",
     authGuard,
-    roleGuard("teacher"),
+    roleGuard("adminstrator"),
     categoryMiddleware.createCategorySchema,
     categoryController.createCategory,
   )
@@ -23,14 +23,14 @@ router
   .put(
     "/categories/:categoryId",
     authGuard,
-    roleGuard("teacher"),
+    roleGuard("adminstrator"),
     categoryMiddleware.updateCategorySchema,
     categoryController.updateCategory,
   )
   .delete(
     "/categories/:categoryId",
     authGuard,
-    roleGuard("adminstrator", "teacher"),
+    roleGuard("adminstrator"),
     categoryController.deleteCategory,
   );
 

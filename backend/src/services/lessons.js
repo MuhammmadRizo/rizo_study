@@ -7,6 +7,7 @@ import {
   UnsupportedMediaTypeError,
 } from "../utils/errors.js";
 import { extname, join } from "path";
+import fs from "fs";
 
 class LessonService {
   async getLessons(req, next) {
@@ -15,7 +16,7 @@ class LessonService {
       const teacherId = req.user.id;
 
       let exsistLesson = await pool.query(
-        "select * from lessons l innner join sections s on l.section_id = s.id inner join courses c on s.course_id = c.id where l.section_id=$1",
+        "select * from lessons l inner join sections s on l.section_id = s.id inner join courses c on s.course_id = c.id where l.section_id=$1",
         [sectionId],
       );
 
@@ -26,6 +27,7 @@ class LessonService {
       return { status: 200, data: exsistLesson.rows };
     } catch (error) {
       next(new InternalServerError(500, error));
+      console.log(error);
     }
   }
 
@@ -93,19 +95,75 @@ class LessonService {
   }
 
   async updateLesson(req, next) {
-    const { lessonId } = req.params;
-    const { name, description } = req.body;
-    const { video_file } = req.files;
+    try {
+      const { lessonId } = req.params;
+      const { name, description } = req.body;
+      const { video_file } = req.files;
 
-    let exsistLesson = await pool.query("select * from lessons where id=$1", [
-      lessonId,
-    ]);
+      let exsistLesson = await pool.query("select * from lessons where id=$1", [
+        lessonId,
+      ]);
 
-    if (!exsistLesson.rowCount) {
-      return next(new NotFoundError(404, "Lesson is not found"));
+      if (!exsistLesson.rowCount) {
+        return next(new NotFoundError(404, "Lesson is not found"));
+      }
+
+      const oldLesson = exsistLesson.rows[0];
+
+      let video_name = oldLesson.video_file;
+      if (video_file) {
+        const allowedVideoType = ["video/mp4", "video/mov"];
+
+        if (!allowedVideoType.includes(video_file.mimetype)) {
+          return next(
+            new UnsupportedMediaTypeError(415, "UnSupportedMediaType"),
+          );
+        }
+
+        video_name = Date.now() + extname(video_file.name);
+      }
+
+      await pool.query(
+        "update lessons set name=$1, description=$2, video_file=$3 where id=$4",
+        [name ?? name, description ?? description, video_name, lessonId],
+      );
+
+      if (video_file) {
+        video_file.mv(
+          join(process.cwd(), "src", "uploads", "videos", video_name),
+          (err) => {
+            console.log(err);
+          },
+        );
+
+        if (video_name) {
+          const oldVideoPath = join(
+            process.cwd(),
+            "src",
+            "uploads",
+            "videos",
+            oldLesson.video_file,
+          );
+          fs.unlinkSync(oldVideoPath);
+        }
+      }
+
+      return { status: 200, message: "Updated successfully" };
+    } catch (error) {
+      next(new InternalServerError(500, error));
     }
+  }
 
-    // let exsistLesson;
+  async deleteLesson(req, next) {
+    try {
+      const { lessonId } = req.params;
+
+      await pool.query("delete from lessons where id=$1", [lessonId]);
+
+      return { status: 200, message: "Lesson deleted" };
+    } catch (error) {
+      next(new InternalServerError(500, err));
+    }
   }
 }
 

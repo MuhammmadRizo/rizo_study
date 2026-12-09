@@ -17,18 +17,18 @@ router
   .get(
     "/courses/all",
     authGuard,
-    roleGuard("adminstrator"),
+    roleGuard("adminstrator", "student"),
     courseController.getCourses,
   )
   .patch(
-    "/courses/:categoryId",
+    "/courses/:courseId",
     authGuard,
     roleGuard("adminstrator", "teacher"),
     courseMiddleware.updateCourseSchema,
     courseController.updateCourse,
   )
   .delete(
-    "/courses/:categoryId",
+    "/courses/:courseId",
     authGuard,
     roleGuard("adminstrator", "teacher"),
     courseController.deleteCourse,

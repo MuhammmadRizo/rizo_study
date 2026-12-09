@@ -1,14 +1,14 @@
-import courseSevice from "../services/courses.js";
+import courserSevice from "../services/courses.js";
 
 class CourseController {
   async getCourses(req, res, next) {
-    let resData = await courseSevice.getCourseService(next);
+    let resData = await courserSevice.getCourseService(next);
 
     return res.status(resData.status).json(resData);
   }
 
   async createCourse(req, res, next) {
-    let resData = await courseSevice.createCourseService(req, next);
+    let resData = await courserSevice.createCourseService(req, next);
 
     if (resData) {
       return res.status(resData.status).json(resData);
@@ -16,13 +16,13 @@ class CourseController {
   }
 
   async updateCourse(req, res, next) {
-    let resData = await courseSevice.updateCourseService(req);
+    let resData = await courserSevice.updateCourseService(req, next);
 
     return res.status(resData.status).json(resData);
   }
 
   async deleteCourse(req, res, next) {
-    let resData = await courseSevice.deleteCourseService(req);
+    let resData = await courserSevice.deleteCourseService(req, next);
 
     return res.status(resData.status).json(resData);
   }

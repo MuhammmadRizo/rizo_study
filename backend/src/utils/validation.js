@@ -44,17 +44,23 @@ export const updateCategorySchema = Joi.object({
 export const createCourseSchema = Joi.object({
   name: Joi.string().required(),
   description: Joi.string().required(),
-  level: Joi.string().valid("beginner", "intermediate", "advanced").required(),
+  level: Joi.string()
+    .valid("beginner", "intermediate", "elementry", "advanced")
+    .required(),
   price: Joi.string().alphanum().required(),
   category_id: Joi.string().required(),
 });
 
 export const updateCourseSchema = Joi.object({
-  name: Joi.string().required(),
+  name: Joi.string(),
   description: Joi.string(),
-  level: Joi.string().valid("beginner", "intermediate", "advanced").required(),
-  price: Joi.string().alphanum().required(),
-  category_id: Joi.string().required(),
+  level: Joi.string().valid(
+    "beginner",
+    "intermediate",
+    "elementry",
+    "advanced",
+  ),
+  price: Joi.string().alphanum(),
 });
 
 export const sectionAddSchema = Joi.object({
@@ -75,4 +81,41 @@ export const lessonAddSchema = Joi.object({
 export const updateLessonSchema = Joi.object({
   name: Joi.string().required(),
   description: Joi.string().alphanum(),
+});
+
+export const materialAddSchema = Joi.object({
+  lesson_id: Joi.string().alphanum().required(),
+  description: Joi.string().alphanum().required(),
+});
+
+export const updateMaterialSchema = Joi.object({
+  description: Joi.string().alphanum().required(),
+});
+
+export const taskAddSchema = Joi.object({
+  lesson_id: Joi.string().alphanum().required(),
+  task_name: Joi.string().alphanum().required(),
+});
+
+export const updateTaskSchema = Joi.object({
+  task_name: Joi.string().alphanum().required(),
+});
+
+export const examAddSchema = Joi.object({
+  lesson_id: Joi.string().alphanum().required(),
+  question: Joi.string().alphanum().required(),
+  option_a: Joi.string().alphanum().required(),
+  option_b: Joi.string().alphanum().required(),
+  option_c: Joi.string().alphanum().required(),
+  option_d: Joi.string().alphanum().required(),
+  answer: Joi.string().alphanum().max(2).required(),
+});
+
+export const updateExamSchema = Joi.object({
+  question: Joi.string().alphanum().required(),
+  option_a: Joi.string().alphanum().required(),
+  option_b: Joi.string().alphanum().required(),
+  option_c: Joi.string().alphanum().required(),
+  option_d: Joi.string().alphanum().required(),
+  answer: Joi.string().alphanum().max(2).required(),
 });
